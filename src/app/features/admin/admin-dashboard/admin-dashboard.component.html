@@ -1,0 +1,92 @@
+<div class="admin-dashboard-container">
+  <div class="dashboard-header">
+    <h1>Tableau de bord Administrateur</h1>
+  </div>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon events">
+          <mat-icon>event</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalEvents }}</h3>
+          <p>Événements totaux</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon users">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalUsers }}</h3>
+          <p>Utilisateurs</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon payments">
+          <mat-icon>payment</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalPayments }}</h3>
+          <p>Paiements</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon revenue">
+          <mat-icon>euro</mat-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalRevenue }}€</h3>
+          <p>Revenus totaux</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Gestion</h2>
+    <div class="action-cards">
+      <mat-card routerLink="/admin/users" class="action-card">
+        <mat-card-content>
+          <mat-icon>manage_accounts</mat-icon>
+          <h3>Utilisateurs</h3>
+          <p>Gérer les utilisateurs et organisateurs</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card routerLink="/admin/events" class="action-card">
+        <mat-card-content>
+          <mat-icon>event_note</mat-icon>
+          <h3>Événements</h3>
+          <p>Voir et gérer tous les événements</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card routerLink="/admin/categories" class="action-card">
+        <mat-card-content>
+          <mat-icon>category</mat-icon>
+          <h3>Catégories</h3>
+          <p>Gérer les catégories d'événements</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card routerLink="/admin/statistics" class="action-card">
+        <mat-card-content>
+          <mat-icon>analytics</mat-icon>
+          <h3>Statistiques</h3>
+          <p>Voir les statistiques détaillées</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="ticket-qr-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon>confirmation_number</mat-icon>
+    Votre billet
+  </h2>
+
+  <mat-dialog-content>
+    <div class="ticket-container">
+      <div class="ticket-info">
+        <h3>Réservation #{{ data.reservation.id }}</h3>
+        <p>Présentez ce QR code à l'entrée de l'événement</p>
+      </div>
+
+      <div class="qr-code-container">
+        <img [src]="qrCodeDataUrl" alt="QR Code" *ngIf="qrCodeDataUrl">
+        <p class="loading-text" *ngIf="!qrCodeDataUrl">Génération du QR code...</p>
+      </div>
+
+      <div class="ticket-details">
+        <div class="detail-item">
+          <mat-icon>event</mat-icon>
+          <span>Événement ID: {{ data.reservation.eventId }}</span>
+        </div>
+        <div class="detail-item">
+          <mat-icon>confirmation_number</mat-icon>
+          <span>{{ data.reservation.tickets?.length || 0 }} billet(s)</span>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="dialogRef.close()">
+      Fermer
+    </button>
+    <button mat-button (click)="printTicket()">
+      <mat-icon>print</mat-icon>
+      Imprimer
+    </button>
+    <button mat-raised-button color="primary" (click)="downloadTicket()">
+      <mat-icon>download</mat-icon>
+      Télécharger
+    </button>
+  </mat-dialog-actions>
+</div>

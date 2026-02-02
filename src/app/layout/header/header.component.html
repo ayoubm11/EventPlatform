@@ -1,0 +1,65 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <div class="toolbar-content">
+    <div class="logo-section">
+      <button mat-button routerLink="/">
+        <mat-icon>event</mat-icon>
+        <span class="logo-text">EventPlatform</span>
+      </button>
+    </div>
+
+    <nav class="nav-links" *ngIf="isAuthenticated">
+      <button mat-button routerLink="/events" routerLinkActive="active-link">
+        <mat-icon>explore</mat-icon>
+        Événements
+      </button>
+
+      <button mat-button routerLink="/my-reservations" routerLinkActive="active-link" 
+              *ngIf="currentUser!.roles.includes('USER')">
+        <mat-icon>confirmation_number</mat-icon>
+        Mes Réservations
+      </button>
+
+      <button mat-button (click)="navigateToDashboard()" 
+              *ngIf="currentUser!.roles.includes('ORGANIZER') || currentUser!.roles.includes('ADMIN')">
+        <mat-icon>dashboard</mat-icon>
+        Tableau de bord
+      </button>
+    </nav>
+
+    <div class="user-section">
+      <ng-container *ngIf="isAuthenticated; else notAuthenticated">
+        <button mat-button [matMenuTriggerFor]="userMenu">
+          <mat-icon>account_circle</mat-icon>
+          <span>{{ currentUser!.firstName || currentUser!.username }}</span>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item disabled>
+            <mat-icon>email</mat-icon>
+            <span>{{ currentUser!.email }}</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item routerLink="/profile">
+            <mat-icon>person</mat-icon>
+            <span>Mon profil</span>
+          </button>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Déconnexion</span>
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <ng-template #notAuthenticated>
+        <button mat-button routerLink="/login">
+          <mat-icon>login</mat-icon>
+          Connexion
+        </button>
+        <button mat-raised-button color="accent" routerLink="/register">
+          S'inscrire
+        </button>
+      </ng-template>
+    </div>
+  </div>
+</mat-toolbar>

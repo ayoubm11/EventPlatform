@@ -1,0 +1,110 @@
+<div class="reservation-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon *ngIf="step === 'reservation'">confirmation_number</mat-icon>
+    <mat-icon *ngIf="step === 'payment'">payment</mat-icon>
+    <mat-icon *ngIf="step === 'success'">check_circle</mat-icon>
+    
+    <span *ngIf="step === 'reservation'">Réserver des billets</span>
+    <span *ngIf="step === 'payment'">Paiement</span>
+    <span *ngIf="step === 'success'">Réservation confirmée</span>
+  </h2>
+
+  <mat-dialog-content>
+    <!-- Step 1: Reservation -->
+    <div *ngIf="step === 'reservation'" class="reservation-step">
+      <div class="event-summary">
+        <h3>{{ data.event.title }}</h3>
+        <p><mat-icon>event</mat-icon> {{ data.event.eventDate | date:'medium' }}</p>
+        <p><mat-icon>location_on</mat-icon> {{ data.event.location }}</p>
+      </div>
+
+      <form [formGroup]="reservationForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Type de billet</mat-label>
+          <mat-select formControlName="ticketType">
+            <mat-option *ngFor="let type of ticketTypes" [value]="type.value">
+              {{ type.label }} - {{ type.price }}€
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Quantité</mat-label>
+          <input matInput type="number" formControlName="quantity" min="1" max="10">
+          <mat-error *ngIf="reservationForm.get('quantity')?.hasError('min')">
+            Minimum 1 billet
+          </mat-error>
+          <mat-error *ngIf="reservationForm.get('quantity')?.hasError('max')">
+            Maximum 10 billets
+          </mat-error>
+        </mat-form-field>
+
+        <div class="price-summary">
+          <h4>Total à payer</h4>
+          <p class="total-price">{{ totalPrice }}€</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 2: Payment -->
+    <div *ngIf="step === 'payment'" class="payment-step">
+      <div class="payment-summary">
+        <h3>Récapitulatif</h3>
+        <p>Type: {{ selectedTicketType?.label }}</p>
+        <p>Quantité: {{ reservationForm.get('quantity')?.value }}</p>
+        <p class="total">Total: {{ totalPrice }}€</p>
+      </div>
+
+      <form [formGroup]="reservationForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mode de paiement</mat-label>
+          <mat-select formControlName="paymentMethod">
+            <mat-option *ngFor="let method of paymentMethods" [value]="method.value">
+              {{ method.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div *ngIf="step === 'success'" class="success-step">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      <h3>Réservation confirmée !</h3>
+      <p>Votre réservation a été enregistrée avec succès.</p>
+      <p>Vous recevrez un email de confirmation avec vos billets.</p>
+    </div>
+
+    <div class="error-message" *ngIf="error">
+      {{ error }}
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="closeDialog()" *ngIf="step !== 'success'">
+      Annuler
+    </button>
+    
+    <button mat-raised-button color="primary" 
+            (click)="createReservation()"
+            [disabled]="loading || reservationForm.invalid"
+            *ngIf="step === 'reservation'">
+      <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+      <span *ngIf="!loading">Continuer</span>
+    </button>
+
+    <button mat-raised-button color="primary" 
+            (click)="processPayment()"
+            [disabled]="loading"
+            *ngIf="step === 'payment'">
+      <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+      <span *ngIf="!loading">Payer {{ totalPrice }}€</span>
+    </button>
+
+    <button mat-raised-button color="primary" 
+            (click)="closeDialog()"
+            *ngIf="step === 'success'">
+      Fermer
+    </button>
+  </mat-dialog-actions>
+</div>

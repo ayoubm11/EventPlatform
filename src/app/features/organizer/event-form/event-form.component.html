@@ -1,0 +1,130 @@
+<div class="event-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>{{ isEditMode ? 'edit' : 'add' }}</mat-icon>
+        {{ isEditMode ? 'Modifier l\'événement' : 'Créer un événement' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="loading" class="loading-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Titre de l'événement</mat-label>
+            <input matInput formControlName="title" placeholder="Ex: Concert de Jazz">
+            <mat-icon matPrefix>title</mat-icon>
+            <mat-error *ngIf="eventForm.get('title')?.hasError('required')">
+              Le titre est requis
+            </mat-error>
+            <mat-error *ngIf="eventForm.get('title')?.hasError('minlength')">
+              Le titre doit contenir au moins 3 caractères
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" 
+                      rows="5" 
+                      placeholder="Décrivez votre événement..."></textarea>
+            <mat-icon matPrefix>description</mat-icon>
+            <mat-error *ngIf="eventForm.get('description')?.hasError('required')">
+              La description est requise
+            </mat-error>
+            <mat-error *ngIf="eventForm.get('description')?.hasError('minlength')">
+              La description doit contenir au moins 10 caractères
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Date et heure</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="eventDate">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="eventForm.get('eventDate')?.hasError('required')">
+              La date est requise
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Lieu</mat-label>
+            <input matInput formControlName="location" placeholder="Ex: Paris, France">
+            <mat-icon matPrefix>location_on</mat-icon>
+            <mat-error *ngIf="eventForm.get('location')?.hasError('required')">
+              Le lieu est requis
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Capacité totale</mat-label>
+            <input matInput type="number" formControlName="capacity" min="1">
+            <mat-icon matPrefix>people</mat-icon>
+            <mat-error *ngIf="eventForm.get('capacity')?.hasError('required')">
+              La capacité est requise
+            </mat-error>
+            <mat-error *ngIf="eventForm.get('capacity')?.hasError('min')">
+              La capacité doit être au moins 1
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Billets disponibles</mat-label>
+            <input matInput type="number" formControlName="availableTickets" min="0">
+            <mat-icon matPrefix>confirmation_number</mat-icon>
+            <mat-hint>Laissez vide pour utiliser la capacité totale</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Catégories</mat-label>
+            <mat-select formControlName="categoryIds" multiple>
+              <mat-option *ngFor="let category of categories" [value]="category.id">
+                {{ category.name }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>category</mat-icon>
+            <mat-error *ngIf="eventForm.get('categoryIds')?.hasError('required')">
+              Sélectionnez au moins une catégorie
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>URL de l'image</mat-label>
+            <input matInput formControlName="imageUrl" 
+                   placeholder="https://exemple.com/image.jpg">
+            <mat-icon matPrefix>image</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="error-message" *ngIf="error">
+          {{ error }}
+        </div>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-button (click)="cancel()" [disabled]="loading">
+        Annuler
+      </button>
+      <button mat-raised-button color="primary" 
+              (click)="onSubmit()"
+              [disabled]="loading || eventForm.invalid">
+        <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+        <span *ngIf="!loading">{{ isEditMode ? 'Modifier' : 'Créer' }}</span>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

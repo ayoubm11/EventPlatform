@@ -1,0 +1,99 @@
+.user-management-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.header {
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 2rem;
+    margin: 0;
+    color: #333;
+  }
+}
+
+mat-card-content {
+  padding: 24px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+
+  p {
+    margin-top: 20px;
+    color: #666;
+  }
+}
+
+.error-message {
+  text-align: center;
+  color: #f44336;
+  padding: 40px 20px;
+  font-size: 1.1rem;
+}
+
+.users-table {
+  overflow-x: auto;
+}
+
+.full-width-table {
+  width: 100%;
+
+  th {
+    font-weight: 600;
+    color: #333;
+  }
+
+  td, th {
+    padding: 16px;
+  }
+}
+
+mat-chip {
+  font-size: 0.8rem;
+  margin-right: 4px;
+
+  &.role-admin {
+    background-color: #f44336;
+    color: white;
+  }
+
+  &.role-organizer {
+    background-color: #2196f3;
+    color: white;
+  }
+
+  &.role-user {
+    background-color: #4caf50;
+    color: white;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  &.active {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.inactive {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 4px;
+}

@@ -1,0 +1,95 @@
+<div class="event-detail-container">
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    <h2>{{ error }}</h2>
+    <button mat-raised-button color="primary" (click)="goBack()">
+      Retour aux événements
+    </button>
+  </div>
+
+  <div *ngIf="event && !loading" class="event-detail-content">
+    <button mat-button class="back-button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Retour
+    </button>
+
+    <div class="event-header">
+      <div class="event-image" 
+           [style.background-image]="'url(' + (event.imageUrl || 'assets/images/default-event.jpg') + ')'">
+      </div>
+
+      <div class="event-info-header">
+        <h1>{{ event.title }}</h1>
+        
+        <div class="event-meta">
+          <div class="meta-item">
+            <mat-icon>event</mat-icon>
+            <span>{{ formatDate(event.eventDate) }}</span>
+          </div>
+          
+          <div class="meta-item">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ event.location }}</span>
+          </div>
+          
+          <div class="meta-item">
+            <mat-icon>people</mat-icon>
+            <span>{{ event.availableTickets || event.capacity }} places disponibles</span>
+          </div>
+        </div>
+
+        <div class="event-categories" *ngIf="event.categories && event.categories.length > 0">
+          <mat-chip *ngFor="let category of event.categories">
+            {{ category.name }}
+          </mat-chip>
+        </div>
+
+        <div class="reservation-section">
+          <button mat-raised-button color="primary" 
+                  (click)="reserveTicket()"
+                  [disabled]="!event.availableTickets || event.availableTickets === 0">
+            <mat-icon>confirmation_number</mat-icon>
+            {{ !event.availableTickets || event.availableTickets === 0 ? 'Complet' : 'Réserver maintenant' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <mat-card class="event-description-card">
+      <mat-card-header>
+        <mat-card-title>Description de l'événement</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ event.description }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="event-details-card">
+      <mat-card-header>
+        <mat-card-title>Informations pratiques</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-row">
+          <strong>Date et heure :</strong>
+          <span>{{ formatDate(event.eventDate) }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Lieu :</strong>
+          <span>{{ event.location }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Capacité totale :</strong>
+          <span>{{ event.capacity }} personnes</span>
+        </div>
+        <div class="detail-row">
+          <strong>Places disponibles :</strong>
+          <span>{{ event.availableTickets || event.capacity }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

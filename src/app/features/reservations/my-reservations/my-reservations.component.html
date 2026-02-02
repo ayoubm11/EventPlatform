@@ -1,0 +1,72 @@
+<div class="my-reservations-container">
+  <div class="header">
+    <h1>Mes réservations</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+    <p>Chargement de vos réservations...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && reservations.length === 0" class="no-reservations">
+    <mat-icon>event_busy</mat-icon>
+    <h3>Aucune réservation</h3>
+    <p>Vous n'avez pas encore de réservation.</p>
+    <button mat-raised-button color="primary" routerLink="/events">
+      <mat-icon>explore</mat-icon>
+      Découvrir les événements
+    </button>
+  </div>
+
+  <div *ngIf="!loading && reservations.length > 0" class="reservations-list">
+    <mat-card *ngFor="let reservation of reservations" class="reservation-card">
+      <mat-card-content>
+        <div class="reservation-info">
+          <div class="event-details">
+            <h3>{{ reservation.event?.title || 'Événement' }}</h3>
+            <div class="detail-row">
+              <mat-icon>event</mat-icon>
+              <span>{{ formatDate(reservation.event?.eventDate || reservation.reservationDate) }}</span>
+            </div>
+            <div class="detail-row">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ reservation.event?.location || 'Lieu non spécifié' }}</span>
+            </div>
+            <div class="detail-row">
+              <mat-icon>confirmation_number</mat-icon>
+              <span>{{ reservation.tickets?.length || 0 }} billet(s)</span>
+            </div>
+            <div class="detail-row">
+              <mat-icon>calendar_today</mat-icon>
+              <span>Réservé le {{ formatDate(reservation.reservationDate) }}</span>
+            </div>
+          </div>
+
+          <div class="reservation-status">
+            <span class="status-badge" [ngClass]="getStatusClass(reservation.status)">
+              {{ getStatusLabel(reservation.status) }}
+            </span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button (click)="viewTicket(reservation)" 
+                [disabled]="reservation.status === 'CANCELLED'">
+          <mat-icon>qr_code</mat-icon>
+          Voir le billet
+        </button>
+        <button mat-button color="warn" 
+                (click)="cancelReservation(reservation)"
+                [disabled]="reservation.status === 'CANCELLED'">
+          <mat-icon>cancel</mat-icon>
+          Annuler
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

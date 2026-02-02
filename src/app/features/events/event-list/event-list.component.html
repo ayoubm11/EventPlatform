@@ -1,0 +1,33 @@
+<div class="event-list-container">
+  <div class="hero-section">
+    <h1>Découvrez nos événements</h1>
+    <p>Trouvez et réservez vos billets pour les meilleurs événements</p>
+  </div>
+
+  <app-event-search 
+    [allEvents]="events" 
+    (searchResults)="onSearchResults($event)">
+  </app-event-search>
+
+  <div class="events-content">
+    <div *ngIf="loading" class="loading-spinner">
+      <mat-spinner></mat-spinner>
+      <p>Chargement des événements...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <div *ngIf="!loading && filteredEvents.length === 0" class="no-events">
+      <p>Aucun événement trouvé</p>
+    </div>
+
+    <div class="events-grid" *ngIf="!loading && filteredEvents.length > 0">
+      <app-event-card 
+        *ngFor="let event of filteredEvents" 
+        [event]="event">
+      </app-event-card>
+    </div>
+  </div>
+</div>
